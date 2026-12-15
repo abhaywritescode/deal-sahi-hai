@@ -23,10 +23,10 @@ async def fetch_amazon_price(client, url):
     
 async def main():
     conn = await mysql.connector.aio.connect(
-        host="localhost",
-        user="root",
-        password="123456",
-        database="foo"
+        host="", # add your host
+        user="", # add your user
+        password="", # add your passowrd
+        database="" # add your database
     )
 
     cursor = await conn.cursor()
