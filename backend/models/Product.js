@@ -21,6 +21,10 @@ const Product = sequelize.define('Product', {
     userId: {
         type: DataTypes.INTEGER,
         allowNull: false
+    },
+    asin: {
+        type: DataTypes.STRING,
+        allowNull: false
     }
 });
 

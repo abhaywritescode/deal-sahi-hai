@@ -6,7 +6,11 @@ import random
 import re
 
 BATCH_SIZE = 100
-USER_AGENTS = ["Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/37.0.2062.94 Chrome/37.0.2062.94 Safari/537.36", "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36", "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"]
+USER_AGENTS = [
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Ubuntu Chromium/37.0.2062.94 Chrome/37.0.2062.94 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.85 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko"
+]
 
 async def fetch_amazon_price(client, url):
     response = await client.get(url)
@@ -43,10 +47,8 @@ async def main():
         for row in rows:
             product_id = row[0]
             url = row[1]
-            # original_price = row[2]
-            # add email alerts
             try:
-                current_price = await fetch_amazon_price(client, url)
+                current_price = await fetch_amazon_price(client, url) # add email alerts if current price drops
                 await cursor.execute("update products set currentPrice = %s where id = %s", (current_price, product_id))
                 await conn.commit()
             except Exception as e:
