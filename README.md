@@ -112,7 +112,7 @@ Managed by Sequelize in `backend/models/`:
 ### 1. Clone the Repository
 
 ```bash
-git clone [https://github.com/abhaywritescode/deal-sahi-hai.git](https://github.com/abhaywritescode/deal-sahi-hai.git)
+git clone https://github.com/abhaywritescode/deal-sahi-hai.git
 cd deal-sahi-hai
 ```
 
